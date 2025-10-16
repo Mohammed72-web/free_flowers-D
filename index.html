@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flower Madness ⚠️🔥</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff4f4; /* starts light */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+  }
+  #container {
+    max-width: 90%;
+    position: relative;
+  }
+  button {
+    background-color: red;
+    color: yellow;
+    font-size: 3rem;
+    font-weight: bold;
+    padding: 40px 60px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 8px 20px rgba(0,0,0,0.5); }
+    50% { transform: scale(1.05); box-shadow: 0 12px 28px rgba(0,0,0,0.8); }
+  }
+  #message, #rickrollText {
+    margin-top: 30px;
+    font-size: 2rem;
+    color: yellow;
+    display: none;
+    text-shadow: 2px 2px 5px black;
+  }
+  .warning {
+    position: absolute;
+    font-size: 3rem;
+    color: yellow;
+    animation: blink 1s infinite;
+    pointer-events: none;
+  }
+  @keyframes blink {
+    0%,50%,100% { opacity: 1; }
+    25%,75% { opacity: 0; }
+  }
+  .shake {
+    animation: shake 0.5s;
+  }
+  @keyframes shake {
+    0% { transform: translate(0,0); }
+    25% { transform: translate(-10px,10px); }
+    50% { transform: translate(10px,-10px); }
+    75% { transform: translate(-10px,10px); }
+    100% { transform: translate(0,0); }
+  }
+</style>
+</head>
+<body>
+<div id="container">
+  <button id="flowerBtn">⚠️ I WANT THIS DAMN FLOWER GIVE ME THAT SHI ⚠️</button>
+  <div id="message">lol fuck you aint getting no flowers</div>
+  <div id="rickrollText">Getting rickrolled in 2025 is crazyyyy!!😭💔🎋</div>
+</div>
+
+<!-- Working Rickroll audio -->
+<audio id="rickAudio" loop preload="auto">
+  <source src="https://www.myinstants.com/media/sounds/rickroll.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+  const btn = document.getElementById('flowerBtn');
+  const msg = document.getElementById('message');
+  const rick = document.getElementById('rickrollText');
+  const audio = document.getElementById('rickAudio');
+  const container = document.getElementById('container');
+  const body = document.body;
+
+  // spawn random warning emojis
+  function spawnWarning() {
+    const warning = document.createElement('div');
+    warning.classList.add('warning');
+    warning.textContent = '⚠️';
+    warning.style.top = Math.random() * 90 + 'vh';
+    warning.style.left = Math.random() * 90 + 'vw';
+    container.appendChild(warning);
+    setTimeout(() => container.removeChild(warning), 2000);
+  }
+  setInterval(spawnWarning, 300);
+
+  btn.addEventListener('click', () => {
+    btn.style.display = 'none';
+    msg.style.display = 'block';
+    rick.style.display = 'block';
+    // shake first, then turn red after 0.5s
+    body.classList.add('shake');
+    setTimeout(() => {
+      body.classList.remove('shake');
+      body.style.background = 'red';
+    }, 500);
+    audio.currentTime = 0;
+    audio.play();
+  });
+
+  // click anywhere to restart music and shake screen again
+  document.body.addEventListener('click', () => {
+    audio.currentTime = 0;
+    audio.play();
+    body.classList.add('shake');
+    setTimeout(() => body.classList.remove('shake'), 500);
+  });
+</script>
+</body>
+</html>
